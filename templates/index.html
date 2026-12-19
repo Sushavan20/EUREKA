@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site.brand }} — {{ site.tagline }}{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-background" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-content page-gutter">
+        <p class="eyebrow"><span class="eyebrow-line"></span> {{ site.hero_eyebrow }}</p>
+        <h1 id="hero-title">{{ site.brand }}</h1>
+        <p class="hero-tagline">{{ site.tagline }}</p>
+        <div class="hero-divider"><span></span></div>
+        <h2>{{ site.hero_title_first_line }}<br class="desktop-break"> {{ site.hero_title_second_line }}</h2>
+        <p class="hero-copy">{{ site.description }}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#categories">Explore Categories <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="#categories">Discover More <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#categories" aria-label="Scroll to explore categories">
+        <span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i>
+      </a>
+      <span class="hero-coordinate" aria-hidden="true">01 / CURIOSITY IS THE BEGINNING</span>
+    </section>
+
+    <section class="categories-section page-gutter" id="categories" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Knowledge has no boundaries</p>
+        <h2 id="categories-title">{{ site.categories_heading_first_line }}<br><span>{{ site.categories_heading_second_line }}</span></h2>
+        <p class="section-subtitle">{{ site.categories_subtitle }}</p>
+      </div>
+
+      <div class="category-grid" id="category-grid">
+        {% for category in categories %}
+        <a class="category-card search-card" href="{{ url_for('category_page', category_slug=category.slug) }}"
+           data-search="{{ category.title }} {{ category.description }}">
+          <img
+            src="https://images.unsplash.com/{{ category.image }}?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            alt=""
+            loading="lazy"
+            decoding="async">
+          <span class="card-shade" aria-hidden="true"></span>
+          <span class="card-index">{{ "%02d"|format(loop.index) }}</span>
+          <span class="card-copy">
+            <span class="card-title">{{ category.title }}</span>
+            <span class="card-description">{{ category.description }}</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        {% endfor %}
+      </div>
+      <p class="empty-search" hidden>No categories found. Try another search.</p>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,81 @@
+site:
+  brand: EUREKA
+  tagline: FROM CURIOSITY TO CLARITY
+  statement: Every question leads to a discovery.
+  description: Explore fascinating discoveries, extraordinary facts and incredible stories.
+  hero_eyebrow: A universe of ideas awaits
+  hero_title_first_line: The World Is Full of
+  hero_title_second_line: Questions.
+  categories_heading_first_line: EXPLORE THE WORLD
+  categories_heading_second_line: OF KNOWLEDGE
+  categories_subtitle: Every discovery begins with curiosity.
+  footer_topics: SCIENCE • TECHNOLOGY • SPACE • HISTORY • KNOWLEDGE
+
+categories:
+  - source_section: 1
+    content_source: data/eureka_expanded_batch_01_space_universe.md
+    slug: space-universe
+    title: Space & Universe
+    description: Journey through galaxies, distant worlds and the mysteries beyond.
+    image: photo-1462331940025-496dfbfc7564
+  # - source_section: 2
+  #   content_source: data/eureka_expanded_batch_02_ai_future_technology.md
+  #   slug: ai-future-technology
+  #   title: AI & Future Technology
+  #   description: Explore the ideas and inventions shaping tomorrow.
+  #   image: photo-1485827404703-89b55fcc595e
+  # - source_section: 3
+  #   content_source: data/eureka_expanded_batch_03_human_body_mind.md
+  #   slug: human-body-mind
+  #   title: Human Body & Mind
+  #   description: Uncover the remarkable systems behind being human.
+  #   image: photo-1530026405186-ed1f139313f8
+  # - source_section: 4
+  #   content_source: data/eureka_expanded_batch_04_science_explained.md
+  #   slug: science-explained
+  #   title: Science Explained
+  #   description: Big scientific ideas, made clear and fascinating.
+  #   image: photo-1532094349884-543bc11b234d
+  # - source_section: 5
+  #   content_source: data/eureka_expanded_batch_05_nature_wildlife.md
+  #   slug: nature-wildlife
+  #   title: Nature & Wildlife
+  #   description: Meet the extraordinary life and landscapes of our planet.
+  #   image: photo-1441974231531-c6227db76b6e
+  # - source_section: 6
+  #   content_source: data/eureka_expanded_batch_06_history_ancient_civilizations.md
+  #   slug: history-ancient-civilizations
+  #   title: History & Ancient Civilizations
+  #   description: Step into the cultures and turning points that shaped us.
+  #   image: photo-1461360228754-6e81c478b882
+  # - source_section: 7
+  #   content_source: data/eureka_expanded_batch_07_earth_geography.md
+  #   slug: earth-geography
+  #   title: Earth & Geography
+  #   description: Discover the forces and places that make Earth unique.
+  #   image: photo-1500530855697-b586d89ba3ee
+  # - source_section: 8
+  #   content_source: data/eureka_expanded_batch_08_engineering_inventions.md
+  #   slug: engineering-inventions
+  #   title: Engineering & Inventions
+  #   description: See how bold ideas become things that change the world.
+  #   image: photo-1581091226825-a6a2a5aee158
+  # - source_section: 9
+  #   content_source: data/eureka_expanded_batch_09_mysteries_unbelievable_facts.md
+  #   slug: mysteries-unbelievable-facts
+  #   title: Mysteries & Unbelievable Facts
+  #   description: Follow curious questions, strange phenomena and surprising truths.
+  #   image: photo-1518709268805-4e9042af9f23
+  # - source_section: 10
+  #   content_source: data/eureka_expanded_batch_10_world_india_discoveries.md
+  #   slug: world-india-discoveries
+  #   title: World & India Discoveries
+  #   description: Explore discoveries, landmarks and ideas from India and beyond.
+  #   image: photo-1524492412937-b28074a5d7da
+  # - source_section: 11
+  #   content_source: data/eureka_expanded_batch_11_indian_mythology.md
+  #   slug: indian-mythology
+  #   title: Indian Mythology
+  #   description: Dive into the rich tapestry of stories and beliefs from ancient India.
+  #   image: photo-1564507592333-c60657eea523
+

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site.brand }} — {{ topic.title }}{% endblock %}
+{% block description %}{{ topic.excerpt }}{% endblock %}
+
+{% block content %}
+<main class="content-page">
+  <header class="article-hero" style="--category-image: url('https://images.unsplash.com/{{ category.image }}?auto=format&amp;fit=crop&amp;w=2000&amp;q=90')">
+    <div class="article-hero-content page-gutter">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ url_for('home') }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('category_page', category_slug=category.slug) }}">{{ category.title }}</a>
+      </nav>
+      <p class="page-eyebrow">{{ category.title }} <span>•</span> STORY {{ "%02d"|format(topic.number) }}</p>
+      <h1 class="page-title">{{ topic.title }}</h1>
+      {% if topic.standfirst %}
+      <p class="article-standfirst">{{ topic.standfirst }}</p>
+      {% endif %}
+      <div class="article-meta">
+        <span>{{ topic.display_title }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ category.title }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ topic.read_minutes }} min read</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-layout page-gutter">
+    <article class="story-article">
+      <p class="story-kicker"><span class="eyebrow-line"></span> A story from {{ category.title }}</p>
+      <div class="story-copy">
+        {% for block in topic.blocks %}
+        {% if block.type == "heading" %}
+        <h2>{{ block.text }}</h2>
+        {% else %}
+        <p>{% for segment in block.segments %}{% if segment.bold %}<strong>{{ segment.text }}</strong>{% elif segment.italic %}<em>{{ segment.text }}</em>{% else %}{{ segment.text }}{% endif %}{% endfor %}</p>
+        {% endif %}
+        {% endfor %}
+      </div>
+
+      <nav class="story-pagination" aria-label="More stories">
+        {% if previous_topic %}
+        <a class="story-pagination-link story-previous" href="{{ url_for('topic_page', category_slug=category.slug, topic_slug=previous_topic.slug) }}">
+          <span>← Previous story</span>
+          <strong>{{ previous_topic.title }}</strong>
+        </a>
+        {% else %}
+        <span class="story-pagination-link story-previous is-disabled"><span>Start of collection</span></span>
+        {% endif %}
+        {% if next_topic %}
+        <a class="story-pagination-link story-next" href="{{ url_for('topic_page', category_slug=category.slug, topic_slug=next_topic.slug) }}">
+          <span>Next story →</span>
+          <strong>{{ next_topic.title }}</strong>
+        </a>
+        {% else %}
+        <span class="story-pagination-link story-next is-disabled"><span>End of collection</span></span>
+        {% endif %}
+      </nav>
+    </article>
+
+    <aside class="article-aside">
+      <p class="aside-kicker">EXPLORE THE FIELD</p>
+      <h2>{{ category.title }}</h2>
+      <p>{{ category.description }}</p>
+      <a class="button button-primary aside-button" href="{{ url_for('category_page', category_slug=category.slug) }}">
+        All {{ category.topics|length }} stories <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  </div>
+</main>
+{% endblock %}

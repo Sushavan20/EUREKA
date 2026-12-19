@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site.brand }} — {{ category.title }}{% endblock %}
+{% block description %}{{ category.description }} Explore stories and topics from {{ category.title }}.{% endblock %}
+
+{% block content %}
+<main class="content-page">
+  <section class="category-hero" style="--category-image: url('https://images.unsplash.com/{{ category.image }}?auto=format&amp;fit=crop&amp;w=2000&amp;q=90')">
+    <div class="category-hero-content page-gutter">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ url_for('home') }}">Home</a><span aria-hidden="true">/</span><span>{{ category.title }}</span>
+      </nav>
+      <p class="page-eyebrow">FIELD {{ "%02d"|format(category.source_section) }} <span>•</span> {{ category.topics|length }} STORIES</p>
+      <h1 class="page-title">{{ category.title }}</h1>
+      <p class="page-intro">{{ category.description }}</p>
+    </div>
+  </section>
+
+  <section class="topic-list-section page-gutter" aria-labelledby="topics-heading">
+    <div class="topic-list-heading">
+      <div>
+        <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Follow your curiosity</p>
+        <h2 id="topics-heading">Stories in {{ category.title }}</h2>
+      </div>
+      <p>{{ category.topics|length }} short reads</p>
+    </div>
+
+    <div class="topic-grid">
+      {% for topic in category.topics %}
+      <a class="topic-card search-card" href="{{ url_for('topic_page', category_slug=category.slug, topic_slug=topic.slug) }}"
+         data-search="{{ topic.title }} {{ topic.excerpt }}">
+        <span class="topic-card-number">{{ "%02d"|format(topic.number) }}</span>
+        <span class="topic-card-copy">
+          <span class="topic-card-kicker">{{ category.title }}</span>
+          <span class="topic-card-title">{{ topic.title }}</span>
+          <span class="topic-card-excerpt">{{ topic.excerpt }}</span>
+          <span class="topic-card-meta">{{ topic.read_minutes }} min read <span aria-hidden="true">·</span> Read story</span>
+        </span>
+        <span class="topic-card-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="empty-search" hidden>No topics found. Try another search.</p>
+  </section>
+</main>
+{% endblock %}
