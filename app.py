@@ -2,6 +2,7 @@ import math
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from flask import Flask, abort, render_template
@@ -118,6 +119,82 @@ def _parse_story(lines: list[str], title: str) -> dict[str, Any]:
     }
 
 
+def _apply_article_images(
+    topics: list[dict[str, Any]],
+    image_config: Any,
+    category_title: str,
+) -> None:
+    if image_config is None:
+        return
+    if not isinstance(image_config, dict):
+        raise ValueError(f"Category '{category_title}' article_images must be a mapping.")
+
+    topics_by_slug = {topic["slug"]: topic for topic in topics}
+    for topic_slug, placements in image_config.items():
+        topic = topics_by_slug.get(topic_slug)
+        if topic is None:
+            raise ValueError(
+                f"Category '{category_title}' has article images for unknown topic '{topic_slug}'."
+            )
+        if not isinstance(placements, list):
+            raise ValueError(
+                f"Article images for topic '{topic_slug}' must be a list."
+            )
+
+        paragraph_count = sum(block["type"] == "paragraph" for block in topic["blocks"])
+        images_after: dict[int, list[dict[str, str]]] = {}
+        for placement in placements:
+            if not isinstance(placement, dict):
+                raise ValueError(f"Article image placements for '{topic_slug}' must be mappings.")
+            paragraph_number = placement.get("after_paragraph")
+            image = placement.get("image")
+            alt = placement.get("alt")
+            if (
+                type(paragraph_number) is not int
+                or paragraph_number < 1
+                or paragraph_number > paragraph_count
+            ):
+                raise ValueError(
+                    f"Article image for '{topic_slug}' must follow a valid paragraph number."
+                )
+            if not isinstance(image, str) or not image.strip():
+                raise ValueError(
+                    f"Article images for '{topic_slug}' must define an image ID or URL."
+                )
+            if not isinstance(alt, str) or not alt.strip():
+                raise ValueError(f"Article images for '{topic_slug}' must define alt text.")
+            image = image.strip()
+            parsed_image = urlsplit(image)
+            if parsed_image.scheme or image.startswith("//"):
+                if parsed_image.scheme.lower() != "https" or not parsed_image.netloc:
+                    raise ValueError(
+                        f"Article image URLs for '{topic_slug}' must use HTTPS."
+                    )
+                image_url = image
+            else:
+                image_url = (
+                    f"https://images.unsplash.com/{image}"
+                    "?auto=format&fit=crop&w=1200&q=85"
+                )
+            images_after.setdefault(paragraph_number, []).append(
+                {
+                    "type": "image",
+                    "image": image,
+                    "image_url": image_url,
+                    "alt": alt.strip(),
+                }
+            )
+
+        blocks: list[dict[str, Any]] = []
+        paragraph_number = 0
+        for block in topic["blocks"]:
+            blocks.append(block)
+            if block["type"] == "paragraph":
+                paragraph_number += 1
+                blocks.extend(images_after.get(paragraph_number, []))
+        topic["blocks"] = blocks
+
+
 def _load_topic_source(path: Path) -> tuple[dict[int, str], dict[int, list[dict[str, Any]]]]:
     lines = path.read_text(encoding="utf-8").splitlines()
     source_categories: dict[int, str] = {}
@@ -204,6 +281,7 @@ def _load_site_data() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         topics = sorted(topics_by_category.get(source_section, []), key=lambda topic: topic["number"])
         if len({topic["slug"] for topic in topics}) != len(topics):
             raise ValueError(f"Category '{item['title']}' contains duplicate topic slugs.")
+        _apply_article_images(topics, item.get("article_images"), item["title"])
 
         category = dict(item)
         category["topics"] = topics

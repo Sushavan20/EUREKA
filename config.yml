@@ -18,18 +18,100 @@ categories:
     title: Space & Universe
     description: Journey through galaxies, distant worlds and the mysteries beyond.
     image: photo-1462331940025-496dfbfc7564
-  # - source_section: 2
-  #   content_source: data/eureka_expanded_batch_02_ai_future_technology.md
-  #   slug: ai-future-technology
-  #   title: AI & Future Technology
-  #   description: Explore the ideas and inventions shaping tomorrow.
-  #   image: photo-1485827404703-89b55fcc595e
-  # - source_section: 3
-  #   content_source: data/eureka_expanded_batch_03_human_body_mind.md
-  #   slug: human-body-mind
-  #   title: Human Body & Mind
-  #   description: Uncover the remarkable systems behind being human.
-  #   image: photo-1530026405186-ed1f139313f8
+    article_images:
+      the-day-the-universe-began:
+        - after_paragraph: 5
+          image: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/1280px-CMB_Timeline300_no_WMAP.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail
+          alt: Big Bang Expansion
+        - after_paragraph: 10
+          image: https://www.exploratorium.edu/sites/default/files/styles/webp/public/2023-07/History%20of%20the%20Universe_9108002_700px.jpg.webp?itok=TLMLAlph
+          alt: History of Universe
+      the-milky-way-our-galactic-address:
+        - after_paragraph: 2
+          image: https://images.unsplash.com/photo-1515705576963-95cad62945b6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+          alt: The Milky Way stretching across a night sky
+        - after_paragraph: 7
+          image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuKjY67EULnpjyvwB_s0FDW4alVWlCSH1VonA9zZUxRg&s=10
+          alt: Spiral galaxy
+      our-nearest-galactic-neighbour-andromeda:
+        - after_paragraph: 5
+          image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROQYoHFWhgua1QbUiL9ErFkqo4Bm48R8RWsOs9vIWIsQ&s=10
+          alt: Andromeda spiral galaxy
+      the-star-that-guides-explorers:
+        - after_paragraph: 4
+          image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT60E4Cs_Dt3-xkzlHFvTxDWSGzk6n3_vfWNBhcxufwIg&s=10
+          alt: Polaris shining in sky
+      the-moon-how-did-earth-get-its-companion:
+        - after_paragraph: 3
+          image: https://upload.wikimedia.org/wikipedia/commons/1/1f/Moon_-_Giant_Impact_Hypothesis_-_Simple_model.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled
+          alt: Giant Impact Hypothesis of Moon Formation
+        - after_paragraph: 10
+          image: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/330px-NASA-Apollo8-Dec24-Earthrise.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+          alt: Earth Rise
+      the-day-humans-walked-on-the-moon:
+        - after_paragraph: 2
+          image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSORMBCz_dQggSxqEH-UiAT25RREp0CHQ8WEkwyfUIlgZ19qtriFaDV_uY3&s=10
+          alt: Moon Walk
+        - after_paragraph: 7
+          image: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Buzz_Aldrin%27s_bootprint_on_the_Moon%2C_AS11-40-5877.jpg/250px-Buzz_Aldrin%27s_bootprint_on_the_Moon%2C_AS11-40-5877.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+          alt: Foot Print
+        - after_paragraph: 10
+          image: https://cdn.britannica.com/57/206457-050-8641EF6E/Apollo-space-program-United-States-NASA-moon-landing.jpg
+          alt: Summary
+      are-we-alone-the-fermi-paradox:
+        - after_paragraph: 4
+          image: photo-1451187580459-43490279c0fa
+          alt: A view of Earth and the wider cosmos
+  - source_section: 2
+    content_source: data/eureka_expanded_batch_02_ai_future_technology.md
+    slug: ai-future-technology
+    title: AI & Future Technology
+    description: Explore the ideas and inventions shaping tomorrow.
+    image: photo-1485827404703-89b55fcc595e
+    article_images:
+      how-artificial-intelligence-learns:
+        - after_paragraph: 5
+          image: https://www.akamai.com/site/en/images/article/2025/what-is-a-neural-network.png
+          alt: Neural Network Diagram
+      what-is-the-internet-of-things:
+        - after_paragraph: 6
+          image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9qrxDtli7OTFX398q7rJtVyrADPRvKTp91DMsvnG3qmKYTUHGfxfPLX4&s=10
+          alt: IoT Connected devices
+      self-driving-cars:
+        - after_paragraph: 4
+          image: https://i.ytimg.com/vi/ynUY_N5KPQ8/maxresdefault.jpg
+          alt: A car travelling on a modern road
+      will-technology-ever-make-humans-immortal:
+        - after_paragraph: 5
+          image: photo-1532187863486-abf9dbad1b69
+          alt: Medical research and biotechnology
+  - source_section: 3
+    content_source: data/eureka_expanded_batch_03_human_body_mind.md
+    slug: human-body-mind
+    title: Human Body & Mind
+    description: Uncover the remarkable systems behind being human.
+    image: photo-1559757148-5c350d0d3c56
+    article_images:
+      your-brain-the-universe-inside-your-head:
+        - after_paragraph: 5
+          image: https://ohiostate.pressbooks.pub/app/uploads/sites/159/2017/08/m34_fig1.png
+          alt: The human brain and nervous system
+      the-science-of-your-heartbeat:
+        - after_paragraph: 3
+          image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhTWmfAVGqH-g3dpR0-92BC_IwHyC_NdSZhMcQHYr7QA&s
+          alt: Human heart
+      how-do-our-eyes-see-colour:
+        - after_paragraph: 5
+          image: https://media.geeksforgeeks.org/wp-content/uploads/20230609161625/HumanEye.jpg
+          alt: A close-up view of the human eye
+      what-is-dna-and-how-does-it-shape-us:
+        - after_paragraph: 4
+          image: https://mndresearch.blog/wp-content/uploads/2024/08/DNA-1024x957.png
+          alt: DNA diagram
+      how-does-the-body-control-temperature:
+        - after_paragraph: 9
+          image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEdPlmwCLzrbHwj-S_Nja0A640bQRArdKWW2dINUJeh_rP_ddtknHZhu8&s=10
+          alt: Scientific study of the human body
   # - source_section: 4
   #   content_source: data/eureka_expanded_batch_04_science_explained.md
   #   slug: science-explained

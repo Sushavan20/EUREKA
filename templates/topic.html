@@ -34,6 +34,14 @@
         {% for block in topic.blocks %}
         {% if block.type == "heading" %}
         <h2>{{ block.text }}</h2>
+        {% elif block.type == "image" %}
+        <figure class="story-image">
+          <img
+            src="{{ block.image_url }}"
+            alt="{{ block.alt }}"
+            loading="lazy"
+            decoding="async">
+        </figure>
         {% else %}
         <p>{% for segment in block.segments %}{% if segment.bold %}<strong>{{ segment.text }}</strong>{% elif segment.italic %}<em>{{ segment.text }}</em>{% else %}{{ segment.text }}{% endif %}{% endfor %}</p>
         {% endif %}

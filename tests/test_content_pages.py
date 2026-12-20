@@ -87,6 +87,52 @@ class ContentPageTests(unittest.TestCase):
                 if segment.get("italic"):
                     self.assertIn(f"<em>{segment['text']}</em>", html)
 
+    def test_configured_article_images_render_after_their_paragraph(self):
+        category = next(category for category in CATEGORIES if category["slug"] == "space-universe")
+        topic = next(
+            topic for topic in category["topics"]
+            if topic["slug"] == "the-day-the-universe-began"
+        )
+        paragraph_index = next(
+            index for index, block in enumerate(topic["blocks"])
+            if block["type"] == "image"
+        )
+        previous_paragraph = next(
+            block for block in reversed(topic["blocks"][:paragraph_index])
+            if block["type"] == "paragraph"
+        )
+        response = self.client.get(
+            f"/categories/{category['slug']}/{topic['slug']}/"
+        )
+        html = unescape(response.get_data(as_text=True))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(
+            topic["blocks"][paragraph_index]["image_url"],
+            html,
+        )
+        self.assertIn(
+            f'alt="{topic["blocks"][paragraph_index]["alt"]}"',
+            html,
+        )
+        self.assertLess(html.index(previous_paragraph["text"][:45]), html.index('class="story-image"'))
+
+    def test_every_enabled_category_has_article_images_for_its_topics(self):
+        for category in CATEGORIES:
+            with self.subTest(category=category["slug"]):
+                article_images = category.get("article_images")
+                self.assertIsInstance(article_images, dict)
+                for topic in category["topics"]:
+                    self.assertIn(topic["slug"], article_images)
+                    placements = article_images[topic["slug"]]
+                    self.assertTrue(placements)
+                    for placement in placements:
+                        response = self.client.get(
+                            f"/categories/{category['slug']}/{topic['slug']}/"
+                        )
+                        html = unescape(response.get_data(as_text=True))
+                        self.assertIn(placement["alt"], html)
+
     def test_loader_accepts_arbitrary_sections_and_topic_counts(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             project_root = Path(temporary_directory)
@@ -109,6 +155,15 @@ class ContentPageTests(unittest.TestCase):
                         "title": "Sample Category",
                         "description": "A test category.",
                         "image": "sample-image",
+                        "article_images": {
+                            "topic-1": [
+                                {
+                                    "after_paragraph": 1,
+                                    "image": "sample-article-image",
+                                    "alt": "A sample article image",
+                                }
+                            ]
+                        },
                     }
                 ],
             }
@@ -123,6 +178,15 @@ class ContentPageTests(unittest.TestCase):
         self.assertEqual(len(categories), 1)
         self.assertEqual(categories[0]["source_section"], 42)
         self.assertEqual(len(categories[0]["topics"]), 20)
+        self.assertEqual(
+            [block["type"] for block in categories[0]["topics"][0]["blocks"]],
+            ["paragraph", "image"],
+        )
+        self.assertEqual(
+            categories[0]["topics"][0]["blocks"][1]["image_url"],
+            "https://images.unsplash.com/sample-article-image"
+            "?auto=format&fit=crop&w=1200&q=85",
+        )
 
     def test_unknown_category_or_topic_returns_404(self):
         self.assertEqual(self.client.get("/categories/not-a-category/").status_code, 404)
