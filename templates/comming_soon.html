@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site.brand }} — {{ category.title }}{% endblock %}
+{% block description %}{{ category.title }} is coming soon. {{ category.description }}{% endblock %}
+
+{% block content %}
+<main class="content-page">
+  <section class="category-hero" style="--category-image: url('{{ category.image_hero_url }}')">
+    <div class="category-hero-content page-gutter">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ url_for('home') }}">Home</a><span aria-hidden="true">/</span><span>{{ category.title }}</span>
+      </nav>
+      <p class="page-eyebrow">FIELD {{ "%02d"|format(category.source_section) }} <span>•</span> COMING SOON</p>
+      <h1 class="page-title">{{ category.title }}</h1>
+      <p class="page-intro">{{ category.description }}</p>
+    </div>
+  </section>
+
+  <section class="coming-soon-section page-gutter" aria-labelledby="coming-soon-title">
+    <div class="coming-soon-panel">
+      <span class="coming-soon-symbol" aria-hidden="true">✦</span>
+      <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> A new field of discovery</p>
+      <h2 id="coming-soon-title">Something wonderful is taking shape.</h2>
+      <p>We’re preparing a collection of clear, fascinating stories for this field. Check back soon to explore it with EUREKA.</p>
+      <a class="button button-primary" href="{{ url_for('home') }}#categories">
+        Explore other fields <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+{% endblock %}

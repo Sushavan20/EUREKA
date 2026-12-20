@@ -5,7 +5,7 @@
 
 {% block content %}
 <main class="content-page">
-  <header class="article-hero" style="--category-image: url('https://images.unsplash.com/{{ category.image }}?auto=format&amp;fit=crop&amp;w=2000&amp;q=90')">
+  <header class="article-hero" style="--category-image: url('{{ category.image_hero_url }}')">
     <div class="article-hero-content page-gutter">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ url_for('home') }}">Home</a>

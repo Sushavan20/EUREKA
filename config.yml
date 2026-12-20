@@ -112,52 +112,52 @@ categories:
         - after_paragraph: 9
           image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEdPlmwCLzrbHwj-S_Nja0A640bQRArdKWW2dINUJeh_rP_ddtknHZhu8&s=10
           alt: Scientific study of the human body
-  # - source_section: 4
-  #   content_source: data/eureka_expanded_batch_04_science_explained.md
-  #   slug: science-explained
-  #   title: Science Explained
-  #   description: Big scientific ideas, made clear and fascinating.
-  #   image: photo-1532094349884-543bc11b234d
-  # - source_section: 5
-  #   content_source: data/eureka_expanded_batch_05_nature_wildlife.md
-  #   slug: nature-wildlife
-  #   title: Nature & Wildlife
-  #   description: Meet the extraordinary life and landscapes of our planet.
-  #   image: photo-1441974231531-c6227db76b6e
-  # - source_section: 6
-  #   content_source: data/eureka_expanded_batch_06_history_ancient_civilizations.md
-  #   slug: history-ancient-civilizations
-  #   title: History & Ancient Civilizations
-  #   description: Step into the cultures and turning points that shaped us.
-  #   image: photo-1461360228754-6e81c478b882
-  # - source_section: 7
-  #   content_source: data/eureka_expanded_batch_07_earth_geography.md
-  #   slug: earth-geography
-  #   title: Earth & Geography
-  #   description: Discover the forces and places that make Earth unique.
-  #   image: photo-1500530855697-b586d89ba3ee
-  # - source_section: 8
-  #   content_source: data/eureka_expanded_batch_08_engineering_inventions.md
-  #   slug: engineering-inventions
-  #   title: Engineering & Inventions
-  #   description: See how bold ideas become things that change the world.
-  #   image: photo-1581091226825-a6a2a5aee158
-  # - source_section: 9
-  #   content_source: data/eureka_expanded_batch_09_mysteries_unbelievable_facts.md
-  #   slug: mysteries-unbelievable-facts
-  #   title: Mysteries & Unbelievable Facts
-  #   description: Follow curious questions, strange phenomena and surprising truths.
-  #   image: photo-1518709268805-4e9042af9f23
-  # - source_section: 10
-  #   content_source: data/eureka_expanded_batch_10_world_india_discoveries.md
-  #   slug: world-india-discoveries
-  #   title: World & India Discoveries
-  #   description: Explore discoveries, landmarks and ideas from India and beyond.
-  #   image: photo-1524492412937-b28074a5d7da
-  # - source_section: 11
-  #   content_source: data/eureka_expanded_batch_11_indian_mythology.md
-  #   slug: indian-mythology
-  #   title: Indian Mythology
-  #   description: Dive into the rich tapestry of stories and beliefs from ancient India.
-  #   image: photo-1564507592333-c60657eea523
+  - source_section: 4
+    content_source: comming_soon.html #data/eureka_expanded_batch_04_science_explained.md
+    slug: science-explained
+    title: Science Explained
+    description: Big scientific ideas, made clear and fascinating.
+    image: photo-1532094349884-543bc11b234d
+  - source_section: 5
+    content_source: comming_soon.html #data/eureka_expanded_batch_05_nature_wildlife.md
+    slug: nature-wildlife
+    title: Nature & Wildlife
+    description: Meet the extraordinary life and landscapes of our planet.
+    image: photo-1441974231531-c6227db76b6e
+  - source_section: 6
+    content_source: comming_soon.html #data/eureka_expanded_batch_06_history_ancient_civilizations.md
+    slug: history-ancient-civilizations
+    title: History & Ancient Civilizations
+    description: Step into the cultures and turning points that shaped us.
+    image: photo-1461360228754-6e81c478b882
+  - source_section: 7
+    content_source: comming_soon.html #data/eureka_expanded_batch_07_earth_geography.md
+    slug: earth-geography
+    title: Earth & Geography
+    description: Discover the forces and places that make Earth unique.
+    image: photo-1500530855697-b586d89ba3ee
+  - source_section: 8
+    content_source: comming_soon.html #data/eureka_expanded_batch_08_engineering_inventions.md
+    slug: engineering-inventions
+    title: Engineering & Inventions
+    description: See how bold ideas become things that change the world.
+    image: photo-1581091226825-a6a2a5aee158
+  - source_section: 9
+    content_source: comming_soon.html #data/eureka_expanded_batch_09_mysteries_unbelievable_facts.md
+    slug: mysteries-unbelievable-facts
+    title: Mysteries & Unbelievable Facts
+    description: Follow curious questions, strange phenomena and surprising truths.
+    image: photo-1518709268805-4e9042af9f23
+  - source_section: 10
+    content_source: comming_soon.html #data/eureka_expanded_batch_10_world_india_discoveries.md
+    slug: world-india-discoveries
+    title: World & India Discoveries
+    description: Explore discoveries, landmarks and ideas from India and beyond.
+    image: photo-1524492412937-b28074a5d7da
+  - source_section: 11
+    content_source: comming_soon.html #data/eureka_expanded_batch_11_indian_mythology.md
+    slug: indian-mythology
+    title: Indian Mythology
+    description: Dive into the rich tapestry of stories and beliefs from ancient India.
+    image: "https://plus.unsplash.com/premium_photo-1697729593611-3b6f014a5534?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
 

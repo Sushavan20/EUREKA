@@ -43,6 +43,44 @@ class ContentPageTests(unittest.TestCase):
                 self.assertIn(f"<title>EUREKA — {category['title']}</title>", html)
                 self.assertIn(category["title"], html)
 
+    def test_comming_soon_content_source_renders_its_placeholder_page(self):
+        category = next(
+            category for category in CATEGORIES
+            if category["content_source"] == "comming_soon.html"
+        )
+        response = self.client.get(f"/categories/{category['slug']}/")
+        html = unescape(response.get_data(as_text=True))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(category["is_coming_soon"])
+        self.assertEqual(category["topics"], [])
+        self.assertIn('class="coming-soon-section page-gutter"', html)
+        self.assertIn("Something wonderful is taking shape.", html)
+        self.assertIn("Explore other fields", html)
+        self.assertNotIn('class="topic-card search-card"', html)
+
+    def test_category_image_supports_direct_https_urls(self):
+        category = next(
+            category for category in CATEGORIES
+            if category["slug"] == "indian-mythology"
+        )
+        expected_url = (
+            "https://plus.unsplash.com/premium_photo-1697729593611-3b6f014a5534"
+            "?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0"
+            "&ixid=NHwxMjA3fDA%3D"
+        )
+        response = self.client.get("/")
+        html = unescape(response.get_data(as_text=True))
+
+        self.assertEqual(category["image"], expected_url)
+        self.assertEqual(category["image_card_url"], expected_url)
+        self.assertEqual(category["image_hero_url"], expected_url)
+        self.assertIn(f'src="{expected_url}"', html)
+
+        response = self.client.get(f"/categories/{category['slug']}/")
+        category_html = unescape(response.get_data(as_text=True))
+        self.assertIn(f"url('{expected_url}')", category_html)
+
     def test_every_enabled_topic_has_a_story_page(self):
         for category in CATEGORIES:
             for topic in category["topics"]:
@@ -119,6 +157,8 @@ class ContentPageTests(unittest.TestCase):
 
     def test_every_enabled_category_has_article_images_for_its_topics(self):
         for category in CATEGORIES:
+            if not category["topics"]:
+                continue
             with self.subTest(category=category["slug"]):
                 article_images = category.get("article_images")
                 self.assertIsInstance(article_images, dict)

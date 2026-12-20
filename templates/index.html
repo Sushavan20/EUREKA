@@ -37,7 +37,7 @@
         <a class="category-card search-card" href="{{ url_for('category_page', category_slug=category.slug) }}"
            data-search="{{ category.title }} {{ category.description }}">
           <img
-            src="https://images.unsplash.com/{{ category.image }}?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            src="{{ category.image_card_url }}"
             alt=""
             loading="lazy"
             decoding="async">

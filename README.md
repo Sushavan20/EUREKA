@@ -10,3 +10,5 @@ article_images:
       image: https://example.com/images/nebula.jpg
       alt: A glowing nebula surrounded by stars
 ```
+
+To show a styled placeholder for a category that is not ready yet, set its `content_source` to `comming_soon.html`. The category remains visible in the category list and opens a coming-soon page instead of loading a story source.

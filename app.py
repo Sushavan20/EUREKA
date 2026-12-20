@@ -13,6 +13,7 @@ CATEGORY_HEADING = re.compile(r"^#\s+(\d+)\.\s+(.+)$")
 TOPIC_HEADING = re.compile(r"^##\s+(\d+)\.(\d+)\s+(.+)$")
 INLINE_MARKUP = re.compile(r"\*\*(.+?)\*\*|\*([^*]+?)\*")
 READ_TIME = re.compile(r"(\d+)\s+min(?:ute)?s?\s+read", re.IGNORECASE)
+COMING_SOON_SOURCE = "comming_soon.html"
 
 
 def _slugify(value: str) -> str:
@@ -21,6 +22,24 @@ def _slugify(value: str) -> str:
 
 def _normalise_title(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.casefold())
+
+
+def _resolve_image_url(
+    image: str,
+    *,
+    width: int,
+    quality: int,
+    https_error: str,
+) -> str:
+    parsed_image = urlsplit(image)
+    if parsed_image.scheme or image.startswith("//"):
+        if parsed_image.scheme.lower() != "https" or not parsed_image.netloc:
+            raise ValueError(https_error)
+        return image
+    return (
+        f"https://images.unsplash.com/{image}"
+        f"?auto=format&fit=crop&w={width}&q={quality}"
+    )
 
 
 def _inline_segments(text: str) -> list[dict[str, Any]]:
@@ -164,18 +183,12 @@ def _apply_article_images(
             if not isinstance(alt, str) or not alt.strip():
                 raise ValueError(f"Article images for '{topic_slug}' must define alt text.")
             image = image.strip()
-            parsed_image = urlsplit(image)
-            if parsed_image.scheme or image.startswith("//"):
-                if parsed_image.scheme.lower() != "https" or not parsed_image.netloc:
-                    raise ValueError(
-                        f"Article image URLs for '{topic_slug}' must use HTTPS."
-                    )
-                image_url = image
-            else:
-                image_url = (
-                    f"https://images.unsplash.com/{image}"
-                    "?auto=format&fit=crop&w=1200&q=85"
-                )
+            image_url = _resolve_image_url(
+                image,
+                width=1200,
+                quality=85,
+                https_error=f"Article image URLs for '{topic_slug}' must use HTTPS.",
+            )
             images_after.setdefault(paragraph_number, []).append(
                 {
                     "type": "image",
@@ -265,26 +278,50 @@ def _load_site_data() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         content_source = item.get("content_source")
         if not isinstance(content_source, str):
             raise ValueError(f"Category '{item.get('title', '')}' must define content_source.")
-        if content_source not in content_cache:
-            content_cache[content_source] = _load_topic_source(PROJECT_ROOT / content_source)
-        source_categories, topics_by_category = content_cache[content_source]
 
         source_section = item.get("source_section")
         if not isinstance(source_section, int) or source_section in configured_sections:
             raise ValueError("Each category must have a unique integer source_section.")
         configured_sections.add(source_section)
 
-        source_title = source_categories.get(source_section)
-        if source_title is None or _normalise_title(source_title) != _normalise_title(item["title"]):
-            raise ValueError(f"Category '{item['title']}' does not match the topic source.")
+        is_coming_soon = content_source == COMING_SOON_SOURCE
+        if is_coming_soon:
+            topics: list[dict[str, Any]] = []
+        else:
+            if content_source not in content_cache:
+                content_cache[content_source] = _load_topic_source(PROJECT_ROOT / content_source)
+            source_categories, topics_by_category = content_cache[content_source]
 
-        topics = sorted(topics_by_category.get(source_section, []), key=lambda topic: topic["number"])
-        if len({topic["slug"] for topic in topics}) != len(topics):
-            raise ValueError(f"Category '{item['title']}' contains duplicate topic slugs.")
-        _apply_article_images(topics, item.get("article_images"), item["title"])
+            source_title = source_categories.get(source_section)
+            if source_title is None or _normalise_title(source_title) != _normalise_title(item["title"]):
+                raise ValueError(f"Category '{item['title']}' does not match the topic source.")
+
+            topics = sorted(
+                topics_by_category.get(source_section, []),
+                key=lambda topic: topic["number"],
+            )
+            if len({topic["slug"] for topic in topics}) != len(topics):
+                raise ValueError(f"Category '{item['title']}' contains duplicate topic slugs.")
+            _apply_article_images(topics, item.get("article_images"), item["title"])
 
         category = dict(item)
         category["topics"] = topics
+        category["is_coming_soon"] = is_coming_soon
+        category_image = item.get("image")
+        if not isinstance(category_image, str) or not category_image.strip():
+            raise ValueError(f"Category '{item['title']}' must define an image ID or URL.")
+        category["image_card_url"] = _resolve_image_url(
+            category_image.strip(),
+            width=900,
+            quality=85,
+            https_error=f"Category image URLs for '{item['title']}' must use HTTPS.",
+        )
+        category["image_hero_url"] = _resolve_image_url(
+            category_image.strip(),
+            width=2000,
+            quality=90,
+            https_error=f"Category image URLs for '{item['title']}' must use HTTPS.",
+        )
         categories.append(category)
 
     return config["site"], categories
@@ -309,6 +346,8 @@ def category_page(category_slug: str):
     category = _CATEGORY_BY_SLUG.get(category_slug)
     if category is None:
         abort(404)
+    if category["is_coming_soon"]:
+        return render_template("comming_soon.html", category=category)
     return render_template("category.html", category=category)
 
 
